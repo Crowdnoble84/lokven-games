@@ -1926,3 +1926,475 @@ button {
   .filter-field { min-width: 0; }
   .clear-filters-button { width: 100%; margin-top: 0; }
 }
+
+
+/* UPGRADED PERSONAL VAULT */
+.vault-section-upgraded {
+  display: block;
+  padding: 48px;
+}
+
+.vault-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.vault-intro {
+  max-width: 650px;
+}
+
+.vault-intro h2 {
+  margin-top: 14px;
+}
+
+.vault-intro > p:last-child {
+  max-width: 560px;
+  line-height: 1.7;
+}
+
+.vault-section-upgraded .vault-stat {
+  min-width: 150px;
+  padding: 12px 22px;
+  border: 1px solid rgba(174, 144, 226, 0.22);
+  border-radius: 9px;
+  background: rgba(7, 5, 20, 0.45);
+}
+
+.vault-library {
+  margin-top: 34px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.vault-game-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(174, 144, 226, 0.25);
+  border-radius: 9px;
+  background: rgba(8, 6, 22, 0.78);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.vault-game-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(177, 137, 255, 0.8);
+  box-shadow: 0 12px 32px rgba(108, 63, 180, 0.18);
+}
+
+.vault-game-art {
+  position: relative;
+  width: 100%;
+  height: 165px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 0;
+  background: linear-gradient(135deg, #24113f, #090b20);
+}
+
+.vault-game-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.vault-game-card:hover .vault-game-art img {
+  transform: scale(1.05);
+}
+
+.vault-original-art {
+  color: #d6baff;
+  font-size: 66px;
+  text-shadow: 0 0 30px rgba(164, 119, 255, 0.8);
+}
+
+.vault-art-tag {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 7px 9px;
+  border: 1px solid rgba(120, 223, 182, 0.5);
+  border-radius: 3px;
+  color: #8ce8c2;
+  background: rgba(5, 8, 19, 0.86);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.7px;
+}
+
+.vault-game-details {
+  padding: 15px;
+}
+
+.vault-game-details h3 {
+  overflow: hidden;
+  color: #f2edff;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vault-game-details p {
+  margin-top: 7px;
+  color: #a99fba;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.6px;
+}
+
+.vault-card-actions {
+  margin-top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.vault-card-actions button {
+  padding: 9px 10px;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+  transition: 0.2s ease;
+}
+
+.vault-open-button {
+  border: 1px solid rgba(174, 144, 226, 0.5);
+  color: #e5d7ff;
+  background: rgba(132, 76, 222, 0.18);
+}
+
+.vault-open-button:hover {
+  border-color: #b58aff;
+  background: rgba(132, 76, 222, 0.35);
+}
+
+.vault-remove-button {
+  border: 1px solid rgba(255, 115, 145, 0.3);
+  color: #ff9aaa;
+  background: rgba(255, 80, 120, 0.07);
+}
+
+.vault-remove-button:hover {
+  border-color: #ff829d;
+  background: rgba(255, 80, 120, 0.16);
+}
+
+.vault-empty-state {
+  margin-top: 30px;
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border: 1px dashed rgba(174, 144, 226, 0.35);
+  border-radius: 8px;
+  background: rgba(7, 5, 20, 0.35);
+}
+
+.vault-empty-icon {
+  color: #bd91ff;
+  font-size: 35px;
+}
+
+.vault-empty-state > div {
+  flex: 1;
+}
+
+.vault-empty-state strong {
+  color: #f0eaff;
+  font-size: 15px;
+}
+
+.vault-empty-state p {
+  margin-top: 6px;
+  color: #aaa1b8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.vault-empty-state > button {
+  padding: 12px 15px;
+  border: 1px solid rgba(177, 137, 255, 0.65);
+  border-radius: 4px;
+  color: white;
+  background: linear-gradient(110deg, #9855ed, #7040c7);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 0.5px;
+}
+
+@media (max-width: 900px) {
+  .vault-library {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .vault-section-upgraded {
+    padding: 28px 20px;
+  }
+
+  .vault-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vault-section-upgraded .vault-stat {
+    min-width: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .vault-section-upgraded .vault-stat strong {
+    font-size: 32px;
+  }
+
+  .vault-library {
+    grid-template-columns: 1fr;
+  }
+
+  .vault-game-art {
+    height: 190px;
+  }
+
+  .vault-empty-state {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vault-empty-state > button {
+    width: 100%;
+  }
+}
+
+
+/* PLAYER PROFILE */
+.profile-button {
+  display: grid;
+  place-items: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  transition: 0.25s ease;
+}
+
+.profile-button:hover {
+  border-color: #d0b0ff;
+  background: rgba(145, 91, 220, 0.48);
+  box-shadow: 0 0 22px rgba(164, 119, 255, 0.28);
+  transform: translateY(-2px);
+}
+
+.profile-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  padding: 24px;
+  display: grid;
+  place-items: center;
+  overflow-y: auto;
+  background: rgba(3, 2, 12, 0.82);
+  backdrop-filter: blur(12px);
+}
+
+.profile-modal {
+  position: relative;
+  width: min(100%, 520px);
+  padding: 38px;
+  border: 1px solid rgba(177, 137, 255, 0.48);
+  border-radius: 14px;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(128, 75, 204, 0.2), transparent 42%),
+    linear-gradient(145deg, #17102b, #080716 75%);
+  box-shadow: 0 25px 90px rgba(0, 0, 0, 0.55), 0 0 45px rgba(132, 76, 222, 0.14);
+  animation: profileAppear 0.22s ease-out;
+}
+
+@keyframes profileAppear {
+  from { opacity: 0; transform: translateY(12px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.profile-close {
+  position: absolute;
+  top: 14px;
+  right: 17px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid rgba(174, 144, 226, 0.25);
+  border-radius: 50%;
+  color: #d9c9f3;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.profile-close:hover {
+  border-color: #bd91ff;
+  color: white;
+}
+
+.profile-avatar-large {
+  width: 76px;
+  height: 76px;
+  margin: 25px auto 17px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #b58aff;
+  border-radius: 50%;
+  color: #fff;
+  background: radial-gradient(circle at 35% 25%, #9a65e8, #342052 72%);
+  box-shadow: 0 0 30px rgba(164, 119, 255, 0.3);
+  font-family: 'Orbitron', sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.profile-modal h2 {
+  color: #f5f0ff;
+  font-size: 30px;
+  text-align: center;
+}
+
+.profile-modal h2 span {
+  color: #a477ff;
+}
+
+.profile-subtitle {
+  margin-top: 7px;
+  color: #9d91b3;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.4px;
+  text-align: center;
+}
+
+.profile-name-field {
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.profile-name-field span {
+  color: #bca6e5;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.profile-name-field input {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid rgba(174, 144, 226, 0.35);
+  border-radius: 5px;
+  outline: none;
+  color: white;
+  background: rgba(3, 3, 15, 0.7);
+  font-size: 13px;
+}
+
+.profile-name-field input:focus {
+  border-color: #a477ff;
+  box-shadow: 0 0 0 3px rgba(164, 119, 255, 0.1);
+}
+
+.profile-stats {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.profile-stats div {
+  min-width: 0;
+  padding: 15px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid rgba(174, 144, 226, 0.2);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.profile-stats strong {
+  color: #c09cff;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 17px;
+}
+
+.profile-stats span {
+  color: #9e94ae;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 7px;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.profile-actions {
+  margin-top: 24px;
+  display: flex;
+  gap: 10px;
+}
+
+.profile-actions button {
+  min-height: 43px;
+  padding: 0 14px;
+  border-radius: 4px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+.profile-save {
+  flex: 1;
+  border: 1px solid rgba(210, 184, 255, 0.6);
+  color: white;
+  background: linear-gradient(110deg, #9855ed, #7040c7);
+}
+
+.profile-vault-link {
+  border: 1px solid rgba(174, 144, 226, 0.4);
+  color: #dfd0f8;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.profile-actions button:hover {
+  filter: brightness(1.15);
+  transform: translateY(-1px);
+}
+
+.profile-note {
+  margin-top: 18px;
+  color: #8f879f;
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .profile-modal {
+    padding: 30px 20px 24px;
+  }
+
+  .profile-actions {
+    flex-direction: column;
+  }
+
+  .profile-actions button {
+    width: 100%;
+  }
+
+  .profile-stats span {
+    font-size: 6px;
+  }
+}

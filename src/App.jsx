@@ -168,6 +168,15 @@ function App() {
   const [genreFilter, setGenreFilter] = useState('All Genres')
   const [typeFilter, setTypeFilter] = useState('All Types')
   const [sortBy, setSortBy] = useState('featured')
+  const [profileOpen, setProfileOpen] = useState(false)
+  const [profileName, setProfileName] = useState(() => {
+    try {
+      return localStorage.getItem('lokven-profile-name') || 'Player One'
+    } catch {
+      return 'Player One'
+    }
+  })
+  const [profileDraft, setProfileDraft] = useState(profileName)
   const [selectedGame, setSelectedGame] = useState(null)
   const [pendingSection, setPendingSection] = useState('home')
   const [navigationTick, setNavigationTick] = useState(0)
@@ -179,6 +188,17 @@ function App() {
       // Wishlist remains usable for this session if storage is unavailable.
     }
   }, [wishlist])
+
+  useEffect(() => {
+    if (!profileOpen) return
+
+    function handleEscape(event) {
+      if (event.key === 'Escape') setProfileOpen(false)
+    }
+
+    window.addEventListener('keydown', handleEscape)
+    return () => window.removeEventListener('keydown', handleEscape)
+  }, [profileOpen])
 
   useEffect(() => {
     if (selectedGame) return
@@ -245,6 +265,18 @@ function App() {
     )
   }
 
+  function saveProfile() {
+    const nextName = profileDraft.trim().slice(0, 24) || 'Player One'
+    setProfileName(nextName)
+    setProfileDraft(nextName)
+    try {
+      localStorage.setItem('lokven-profile-name', nextName)
+    } catch {
+      // The profile name remains available for this session.
+    }
+    setProfileOpen(false)
+  }
+
   function navigate(sectionId) {
     setSelectedGame(null)
     setPendingSection(sectionId)
@@ -306,8 +338,16 @@ function App() {
         <div className="top-actions">
           <span className="online-dot" />
           <span className="online-label">RIFT ONLINE</span>
-          <button className="profile-button" aria-label="Profile">
-            OP
+          <button
+            className="profile-button"
+            aria-label="Open player profile"
+            title="Player profile"
+            onClick={() => {
+              setProfileDraft(profileName)
+              setProfileOpen(true)
+            }}
+          >
+            {profileName.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase()}
           </button>
         </div>
       </header>
@@ -801,40 +841,159 @@ function App() {
               </div>
             </section>
 
-            <section className="vault-section" id="vault">
-              <div>
-                <p className="eyebrow">YOUR PERSONAL DIMENSION</p>
-                <h2>Your Vault<span>.</span></h2>
-                <p>
-                  Your collection is waiting.
-                  Save worlds you want to explore.
-                </p>
+            <section className="vault-section vault-section-upgraded" id="vault">
+              <div className="vault-heading">
+                <div className="vault-intro">
+                  <p className="eyebrow">YOUR PERSONAL DIMENSION</p>
+                  <h2>Your Vault<span>.</span></h2>
+                  <p>
+                    Your collection, in one place. Keep track of the worlds
+                    you want to explore next.
+                  </p>
+                </div>
+
+                <div className="vault-stat">
+                  <strong>{String(wishlist.length).padStart(2, '0')}</strong>
+                  <span>WORLDS SAVED</span>
+                </div>
               </div>
 
-              <div className="vault-stat">
-                <strong>{String(wishlist.length).padStart(2, '0')}</strong>
-                <span>WORLDS SAVED</span>
-              </div>
-
-              {savedGames.length > 0 && (
-                <div className="vault-saved-list">
+              {savedGames.length > 0 ? (
+                <div className="vault-library">
                   {savedGames.map((game) => (
-                    <div className="vault-saved-item" key={game.id}>
-                      <span>{game.name}</span>
+                    <article className="vault-game-card" key={game.id}>
                       <button
-                        onClick={() => toggleWishlist(game.id)}
-                        aria-label={`Remove ${game.name} from vault`}
+                        className="vault-game-art"
+                        onClick={() => openGame(game)}
+                        aria-label={`Open ${game.name}`}
                       >
-                        REMOVE
+                        {game.image ? (
+                          <img src={game.image} alt={`${game.name} artwork`} loading="lazy" />
+                        ) : (
+                          <span className="vault-original-art">
+                            {game.id === 10 ? '◈' : '✧'}
+                          </span>
+                        )}
+                        <span className="vault-art-tag">
+                          {game.type === 'FREE'
+                            ? 'FREE TO PLAY'
+                            : game.type === 'ORIGINAL'
+                              ? 'LOKVEN ORIGINAL'
+                              : 'PREMIUM GAME'}
+                        </span>
                       </button>
-                    </div>
+
+                      <div className="vault-game-details">
+                        <div>
+                          <h3>{game.name}</h3>
+                          <p>{game.genre.toUpperCase()} / {game.price}</p>
+                        </div>
+                        <div className="vault-card-actions">
+                          <button className="vault-open-button" onClick={() => openGame(game)}>
+                            VIEW WORLD ↗
+                          </button>
+                          <button
+                            className="vault-remove-button"
+                            onClick={() => toggleWishlist(game.id)}
+                            aria-label={`Remove ${game.name} from vault`}
+                          >
+                            REMOVE
+                          </button>
+                        </div>
+                      </div>
+                    </article>
                   ))}
+                </div>
+              ) : (
+                <div className="vault-empty-state">
+                  <span className="vault-empty-icon">♡</span>
+                  <div>
+                    <strong>Your vault is empty.</strong>
+                    <p>Explore the Rift Library and save a game to add it here.</p>
+                  </div>
+                  <button onClick={() => navigate('worlds')}>EXPLORE WORLDS ↗</button>
                 </div>
               )}
             </section>
           </>
         )}
       </main>
+
+      {profileOpen && (
+        <div
+          className="profile-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setProfileOpen(false)
+          }}
+        >
+          <section
+            className="profile-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="profile-title"
+          >
+            <button
+              className="profile-close"
+              onClick={() => setProfileOpen(false)}
+              aria-label="Close profile"
+            >
+              ×
+            </button>
+
+            <p className="eyebrow">LOKVEN / PLAYER IDENTITY</p>
+            <div className="profile-avatar-large">
+              {profileName.split(/\s+/).map((part) => part[0]).join('').slice(0, 2).toUpperCase()}
+            </div>
+            <h2 id="profile-title">{profileName}<span>.</span></h2>
+            <p className="profile-subtitle">YOUR LOCAL PLAYER PROFILE</p>
+
+            <label className="profile-name-field">
+              <span>DISPLAY NAME</span>
+              <input
+                type="text"
+                maxLength={24}
+                value={profileDraft}
+                onChange={(event) => setProfileDraft(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') saveProfile()
+                }}
+                placeholder="Enter your player name"
+              />
+            </label>
+
+            <div className="profile-stats">
+              <div>
+                <strong>{String(wishlist.length).padStart(2, '0')}</strong>
+                <span>SAVED WORLDS</span>
+              </div>
+              <div>
+                <strong>{String(games.length).padStart(2, '0')}</strong>
+                <span>CATALOGUE WORLDS</span>
+              </div>
+              <div>
+                <strong>LOCAL</strong>
+                <span>PROFILE MODE</span>
+              </div>
+            </div>
+
+            <div className="profile-actions">
+              <button className="profile-save" onClick={saveProfile}>SAVE PROFILE</button>
+              <button
+                className="profile-vault-link"
+                onClick={() => {
+                  setProfileOpen(false)
+                  navigate('vault')
+                }}
+              >
+                OPEN MY VAULT ↗
+              </button>
+            </div>
+            <p className="profile-note">
+              This profile is saved only in this browser on this device. It is not an online account or sign-in system.
+            </p>
+          </section>
+        </div>
+      )}
 
       <footer className="footer">
         <BrandLogo onHome={() => navigate('home')} />
